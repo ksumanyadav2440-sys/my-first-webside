@@ -1,0 +1,274 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Registration Form</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    background: linear-gradient(135deg, #10152c, #34205e, #111827);
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    animation: appear 0.8s ease;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-header h1 {
+    color: white;
+    font-size: 30px;
+}
+
+.form-header p {
+    color: #c4c4d4;
+    margin-top: 10px;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    color: white;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #555477;
+    border-radius: 9px;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 10px #8b5cf650;
+}
+
+.input-group input::placeholder {
+    color: #b0aec4;
+}
+
+.input-group select option {
+    color: black;
+}
+
+.terms {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: white;
+    font-size: 13px;
+    margin: 20px 0;
+}
+
+.terms input {
+    accent-color: #8b5cf6;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #7c3aed, #a855f7);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px #8b5cf655;
+}
+
+#message {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.footer {
+    color: #ddd;
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.footer a {
+    color: #c4b5fd;
+    text-decoration: none;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding: 25px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="form-header">
+        <h1>Create Account</h1>
+        <p>Fill in your details to register</p>
+    </div>
+
+    <form id="registrationForm">
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="name"
+            placeholder="Enter your full name" required>
+        </div>
+
+        <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" id="email"
+            placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone"
+            placeholder="Enter 10 digit phone number"
+            pattern="[0-9]{10}" required>
+        </div>
+
+        <div class="input-group">
+            <label>Date of Birth</label>
+            <input type="date" id="dob" required>
+        </div>
+
+        <div class="input-group">
+            <label>Gender</label>
+            <select id="gender" required>
+                <option value="">Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Choose Course</label>
+            <select id="course" required>
+                <option value="">Select Course</option>
+                <option>Web Development</option>
+                <option>Graphic Design</option>
+                <option>Digital Marketing</option>
+                <option>Data Science</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="password"
+            placeholder="Create password" minlength="8" required>
+        </div>
+
+        <div class="input-group">
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword"
+            placeholder="Confirm password" required>
+        </div>
+
+        <div class="terms">
+            <input type="checkbox" id="terms" required>
+            <label for="terms">I agree to Terms & Conditions</label>
+        </div>
+
+        <button type="submit">Create Account →</button>
+
+        <p id="message"></p>
+
+    </form>
+
+    <div class="footer">
+        Already have an account? <a href="#">Login</a>
+    </div>
+
+</div>
+
+<script>
+const form = document.getElementById("registrationForm");
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const password = document.getElementById("password").value;
+    const confirmPassword =
+    document.getElementById("confirmPassword").value;
+
+    const message = document.getElementById("message");
+
+    if (password !== confirmPassword) {
+        message.style.color = "#ff7777";
+        message.textContent = "Passwords do not match!";
+        return;
+    }
+
+    message.style.color = "#86efac";
+    message.textContent =
+    "Registration successful! Welcome, " + name + "!";
+
+    form.reset();
+
+});
+</script>
+
+</body>
+</html>
